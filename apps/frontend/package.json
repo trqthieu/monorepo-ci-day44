@@ -1,0 +1,29 @@
+{
+  "name": "@monorepo/frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "echo 'React dev server would run here'",
+    "build": "echo 'Building frontend...' && mkdir -p dist && echo 'Build complete' > dist/index.html",
+    "test": "jest --coverage",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "@monorepo/shared": "*",
+    "@monorepo/ui": "*"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^14.2.1",
+    "@testing-library/jest-dom": "^6.4.2",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "eslint": "^8.57.0"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "coverageDirectory": "coverage",
+    "collectCoverageFrom": ["src/**/*.{js,jsx}"],
+    "coverageReporters": ["text", "lcov", "xml"],
+    "setupFilesAfterEnv": ["<rootDir>/jest.setup.js"]
+  }
+}
